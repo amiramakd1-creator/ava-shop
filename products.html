@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه | آوا</title>
+    <meta name="description"
+        content="مشاهده و خرید همه‌ی محصولات آوا: هدفون، ایرباد، اسپیکر، میکروفون و لوازم جانبی. فیلتر بر اساس دسته، قیمت و برند.">
+    <link rel="canonical" href="https://ava-shop.ir/products.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="آوا">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="فروشگاه | آوا">
+    <meta property="og:description" content="مشاهده و خرید همه‌ی محصولات آوا با فیلتر و مرتب‌سازی.">
+    <meta property="og:url" content="https://ava-shop.ir/products.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="فروشگاه | آوا">
+    <meta name="twitter:description" content="مشاهده و خرید همه‌ی محصولات آوا با فیلتر و مرتب‌سازی.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=1200&q=80">
+
+    <meta name="theme-color" content="#0d0d0f">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d0d0f'/%3E%3Ctext x='50' y='54' font-size='58' text-anchor='middle' dominant-baseline='middle'%3E🎧%3C/text%3E%3C/svg%3E">
+
+    <!-- فونت وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- استایل -->
+    <link rel="stylesheet" href="styles/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
+
+    <!-- ===== هدر / نویگیشن ===== -->
+    <header class="header">
+        <nav class="nav container">
+
+            <!-- منوی همبرگری -->
+
+            <button class="hamburger" aria-label="منو" aria-expanded="false" aria-controls="primary-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- منو (راست) -->
+            <ul class="nav__menu" id="primary-menu">
+                <li><a href="index.html" class="nav__link">خانه</a></li>
+                <li><a href="products.html" class="nav__link nav__link--active">فروشگاه</a></li>
+                <li><a href="#" class="nav__link">دسته‌بندی</a></li>
+                <li><a href="about.html" class="nav__link">درباره ما</a></li>
+                <li><a href="contact.html" class="nav__link">تماس</a></li>
+            </ul>
+
+            <!-- لوگو (وسط) — آیکون + متن -->
+            <a href="index.html" class="nav__logo">
+                <i class="fa-solid fa-headphones nav__logo-icon"></i>
+                <span class="nav__logo-text">
+                    آوا<span class="nav__logo-dot">.</span>
+                </span>
+            </a>
+
+            <!-- دکمه واحد (چپ) و سبد خرید -->
+            <div class="nav__actions">
+
+                <button class="btn btn--ghost cart-toggle" type="button" id="open-cart" aria-label="باز کردن سبد خرید">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">۰</span>
+                </button>
+
+                <a href="#" class="btn btn--gold" id="open-auth">
+                    <i class="fa-regular fa-user btn__icon"></i>
+                    ورود / ثبت‌نام
+                </a>
+            </div>
+
+        </nav>
+    </header>
+    <main class="main" id="main-content">
+        <h1 class="visually-hidden">فروشگاه — همه محصولات آوا</h1>
+        <div class="container">
+
+            <!-- مسیر صفحه -->
+            <nav class="breadcrumb" aria-label="مسیر صفحه">
+                <a href="index.html">خانه</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">فروشگاه</span>
+            </nav>
+
+            <div class="shop-layout">
+
+                <!-- ===== سایدبار فیلترها ===== -->
+                <div class="filters-backdrop" id="filters-backdrop"></div>
+
+                <aside class="filters" id="filters">
+                    <div class="filters__head">
+                        <h2 class="filters__title">فیلترها</h2>
+                        <div class="filters__head-actions">
+                            <button class="filters__clear" type="button">پاک کردن</button>
+                            <button class="filters__close" type="button" aria-label="بستن" data-close-filters>
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">دسته‌بندی</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" data-filter="category" value="headphone"> هدفون</label>
+                            </li>
+                            <li><label><input type="checkbox" data-filter="category" value="earbud"> ایرباد</label></li>
+                            <li><label><input type="checkbox" data-filter="category" value="speaker"> اسپیکر</label>
+                            </li>
+                            <li><label><input type="checkbox" data-filter="category" value="mic"> میکروفون</label></li>
+                            <li><label><input type="checkbox" data-filter="category" value="accessory"> لوازم
+                                    جانبی</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">محدوده قیمت (تومان)</h3>
+                        <div class="price-range">
+                            <input class="price-range__input" type="number" placeholder="از" min="0"
+                                inputmode="numeric">
+                            <span class="price-range__sep">—</span>
+                            <input class="price-range__input" type="number" placeholder="تا" min="0"
+                                inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">برند</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" data-filter="brand" value="sony"> سونی</label></li>
+                            <li><label><input type="checkbox" data-filter="brand" value="jbl"> جی‌بی‌ال</label></li>
+                            <li><label><input type="checkbox" data-filter="brand" value="sennheiser"> سنهایزر</label>
+                            </li>
+                            <li><label><input type="checkbox" data-filter="brand" value="bose"> بوز</label></li>
+                            <li><label><input type="checkbox" data-filter="brand" value="apple"> اپل</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">سایر</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" data-filter="stock" value="in"> فقط کالاهای موجود</label>
+                            </li>
+                            <li><label><input type="checkbox" data-filter="discount" value="1"> فقط تخفیف‌دارها</label>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- ===== بخش محصولات ===== -->
+                <div class="shop-main">
+
+                    <div class="toolbar">
+                        <button class="btn btn--ghost filters-toggle" type="button" id="filters-toggle">
+                            <i class="fa-solid fa-filter"></i>
+                            فیلترها
+                        </button>
+
+                        <p class="toolbar__count">نمایش ۱۲ محصول</p>
+
+                        <label class="toolbar__sort-wrap">
+                            <span class="toolbar__sort-label">مرتب‌سازی:</span>
+                            <select class="toolbar__sort" id="sort-select">
+                                <option value="default">پیش‌فرض</option>
+                                <option value="price-asc">ارزان‌ترین</option>
+                                <option value="price-desc">گران‌ترین</option>
+                                <option value="title">حروف الفبا</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="products__grid" id="products-grid">
+
+                        <!-- ۱ - هدفون بلوتوثی A1 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <span class="card__badge">۱۵٪ تخفیف</span>
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
+                                    alt="هدفون بلوتوثی مدل A1" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">هدفون بلوتوثی مدل A1</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۲٫۸۵۰٫۰۰۰ تومان</span>
+                                    <del class="card__price-old">۳٫۳۵۰٫۰۰۰</del>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p1" data-title="هدفون بلوتوثی مدل A1"
+                                    data-price="2850000"
+                                    data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۲ - ایرباد B2 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80"
+                                    alt="ایرباد بی‌سیم مدل B2" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">ایرباد بی‌سیم مدل B2</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۱٫۴۲۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p2" data-title="ایرباد بی‌سیم مدل B2"
+                                    data-price="1420000"
+                                    data-image="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۳ - اسپیکر C3 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <span class="card__badge">۲۰٪ تخفیف</span>
+                                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80"
+                                    alt="اسپیکر پرتابل مدل C3" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">اسپیکر پرتابل مدل C3</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۲٫۱۰۰٫۰۰۰ تومان</span>
+                                    <del class="card__price-old">۲٫۶۰۰٫۰۰۰</del>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p3" data-title="اسپیکر پرتابل مدل C3"
+                                    data-price="2100000"
+                                    data-image="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۴ - هدفون گیمینگ D4 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600&q=80"
+                                    alt="هدفون گیمینگ مدل D4" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">هدفون گیمینگ مدل D4</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۳٫۷۵۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p4" data-title="هدفون گیمینگ مدل D4"
+                                    data-price="3750000"
+                                    data-image="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۵ - ایرباد E5 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=600&q=80"
+                                    alt="ایرباد حرفه‌ای مدل E5" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">ایرباد حرفه‌ای مدل E5</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۱٫۸۵۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p5" data-title="ایرباد حرفه‌ای مدل E5"
+                                    data-price="1850000"
+                                    data-image="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۶ - هدفون استودیویی F6 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&q=80"
+                                    alt="هدفون استودیویی مدل F6" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">هدفون استودیویی مدل F6</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۴٫۹۰۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p6" data-title="هدفون استودیویی مدل F6"
+                                    data-price="4900000"
+                                    data-image="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۷ - اسپیکر خانگی G7 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&q=80"
+                                    alt="اسپیکر خانگی مدل G7" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">اسپیکر خانگی مدل G7</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۱٫۶۵۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p7" data-title="اسپیکر خانگی مدل G7"
+                                    data-price="1650000"
+                                    data-image="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۸ - میکروفون H8 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <span class="card__badge">۱۰٪ تخفیف</span>
+                                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80"
+                                    alt="میکروفون استودیویی مدل H8" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">میکروفون استودیویی مدل H8</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۲٫۲۰۰٫۰۰۰ تومان</span>
+                                    <del class="card__price-old">۲٫۴۵۰٫۰۰۰</del>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p8"
+                                    data-title="میکروفون استودیویی مدل H8" data-price="2200000"
+                                    data-image="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۹ - هدفون سیمی I9 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&q=80"
+                                    alt="هدفون سیمی مدل I9" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">هدفون سیمی مدل I9</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۹۵۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p9" data-title="هدفون سیمی مدل I9"
+                                    data-price="950000"
+                                    data-image="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۱۰ - ایرباد J10 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <span class="card__badge">۳۰٪ تخفیف</span>
+                                <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=600&q=80"
+                                    alt="ایرباد اقتصادی مدل J10" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">ایرباد اقتصادی مدل J10</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۶۸۰٫۰۰۰ تومان</span>
+                                    <del class="card__price-old">۹۸۰٫۰۰۰</del>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p10"
+                                    data-title="ایرباد اقتصادی مدل J10" data-price="680000"
+                                    data-image="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۱۱ - اسپیکر K11 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600&q=80"
+                                    alt="اسپیکر بلوتوثی مدل K11" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">اسپیکر بلوتوثی مدل K11</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۱٫۳۵۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p11"
+                                    data-title="اسپیکر بلوتوثی مدل K11" data-price="1350000"
+                                    data-image="https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- ۱۲ - هدفون نویز کنسلینگ L12 -->
+                        <article class="card">
+                            <a href="product.html" class="card__media">
+                                <span class="card__badge">ویژه</span>
+                                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&q=80"
+                                    alt="هدفون نویز کنسلینگ مدل L12" class="card__img" loading="lazy">
+                            </a>
+                            <div class="card__body">
+                                <h3 class="card__title"><a href="product.html">هدفون نویز کنسلینگ مدل L12</a></h3>
+                                <div class="card__price">
+                                    <span class="card__price-current">۵٫۲۰۰٫۰۰۰ تومان</span>
+                                </div>
+                                <button class="card__btn" type="button" data-id="p12"
+                                    data-title="هدفون نویز کنسلینگ مدل L12" data-price="5200000"
+                                    data-image="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&q=80">
+                                    <i class="fa-solid fa-cart-plus"></i> افزودن به سبد
+                                </button>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- صفحه‌بندی -->
+                    <nav class="pagination" aria-label="صفحه‌بندی">
+                        <span class="pagination__link pagination__link--active" aria-current="page">۱</span>
+                        <a href="#" class="pagination__link">۲</a>
+                        <a href="#" class="pagination__link">۳</a>
+                        <a href="#" class="pagination__link pagination__link--next">بعدی ›</a>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- ===== فوتر ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+
+                <!-- ستون معرفی -->
+                <div class="footer__col footer__col--brand">
+                    <a href="#" class="nav__logo footer__logo">
+                        <i class="fa-solid fa-headphones nav__logo-icon"></i>
+                        <span class="nav__logo-text">
+                            آوا<span class="nav__logo-dot">.</span>
+                        </span>
+                    </a>
+                    <p class="footer__desc">
+                        آوا، فروشگاه تخصصی هدفون، ایرباد و لوازم موسیقی. ما صدایی رو به دستتون می‌رسونیم که سازنده‌ها در
+                        نظر داشتن.
+                    </p>
+                    <ul class="footer__social" aria-label="شبکه‌های اجتماعی">
+                        <li>
+                            <a href="#" aria-label="اینستاگرام">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="تلگرام">
+                                <i class="fa-brands fa-telegram"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="یوتیوب">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="لینکدین">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ستون لینک‌های سریع -->
+                <nav class="footer__col" aria-labelledby="footer-links-title">
+                    <h3 class="footer__title" id="footer-links-title">دسترسی سریع</h3>
+                    <ul class="footer__list">
+                        <li><a href="products.html">فروشگاه</a></li>
+                        <li><a href="#">دسته‌بندی محصولات</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">وبلاگ</a></li>
+                    </ul>
+                </nav>
+
+                <!-- ستون خدمات مشتریان -->
+                <nav class="footer__col" aria-labelledby="footer-services-title">
+                    <h3 class="footer__title" id="footer-services-title">خدمات مشتریان</h3>
+                    <ul class="footer__list">
+                        <li><a href="#">پیگیری سفارش</a></li>
+                        <li><a href="#">شرایط بازگشت کالا</a></li>
+                        <li><a href="#">روش‌های ارسال</a></li>
+                        <li><a href="#">سؤالات متداول</a></li>
+                        <li><a href="#">حریم خصوصی</a></li>
+                    </ul>
+                </nav>
+
+                <!-- ستون تماس -->
+                <div class="footer__col">
+                    <h3 class="footer__title">در تماس باشید</h3>
+                    <ul class="footer__contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>تهران، خیابان ولیعصر، پلاک ۱۲۰</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+982112345678" dir="ltr">۰۲۱ - ۱۲۳۴ ۵۶۷۸</a>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-envelope"></i>
+                            <a href="mailto:info@ava-shop.ir">info@ava-shop.ir</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- نوار پایین -->
+        <div class="footer__bottom">
+            <div class="container footer__bottom-inner">
+                <p class="footer__copyright">
+                    © ۱۴۰۴ آوا. تمامی حقوق محفوظ است.
+                </p>
+                <p class="footer__credit">
+                    ساخته‌شده با <i class="fa-solid fa-heart"></i> برای عاشقان موسیقی
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== کشوی سبد خرید ===== -->
+    <div class="cart-drawer" id="cart-drawer" hidden>
+        <div class="cart-drawer__backdrop" data-cart-close></div>
+
+        <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <header class="cart-drawer__head">
+                <h2 class="cart-drawer__title" id="cart-title">
+                    سبد خرید
+                    <span class="cart-drawer__count" id="cart-count">۰ مورد</span>
+                </h2>
+                <button class="cart-drawer__close" type="button" aria-label="بستن" data-cart-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <div class="cart-drawer__body" id="cart-body">
+                <!-- محتوای سبد با JS رندر می‌شه -->
+            </div>
+
+            <footer class="cart-drawer__foot" id="cart-foot" hidden>
+                <div class="cart-summary">
+                    <div class="cart-summary__row">
+                        <span>مجموع سبد</span>
+                        <strong id="cart-total">۰ تومان</strong>
+                    </div>
+                    <button class="auth__submit" type="button">ادامه‌ی خرید</button>
+                </div>
+            </footer>
+        </aside>
+    </div>
+
+    <!-- ===== مودال ورود / ثبت‌نام ===== -->
+    <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+        <div class="modal__backdrop" data-close></div>
+
+        <div class="modal__dialog">
+            <button class="modal__close" type="button" aria-label="بستن" data-close>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2 class="modal__title" id="auth-title">به آوا خوش اومدید</h2>
+            <p class="modal__subtitle">برای ادامه، وارد حساب خودتون بشید یا ثبت‌نام کنید.</p>
+
+            <!-- تب‌ها -->
+            <div class="auth__tabs" role="tablist" aria-label="ورود یا ثبت‌نام">
+                <button class="auth__tab auth__tab--active" type="button" role="tab" id="tab-login"
+                    aria-controls="panel-login" aria-selected="true">
+                    ورود
+                </button>
+                <button class="auth__tab" type="button" role="tab" id="tab-register" aria-controls="panel-register"
+                    aria-selected="false">
+                    ثبت‌نام
+                </button>
+            </div>
+
+            <!-- پنل ورود -->
+            <div class="auth__panel" role="tabpanel" id="panel-login" aria-labelledby="tab-login">
+                <form class="auth__form" novalidate>
+                    <div class="auth__field">
+                        <label class="auth__label" for="login-identifier">شماره موبایل یا ایمیل</label>
+                        <input class="auth__input" type="text" id="login-identifier" name="identifier"
+                            placeholder="example@mail.com or 0912 345 6789" autocomplete="username" dir="ltr" required>
+                    </div>
+                    <div class="auth__field">
+                        <label class="auth__label" for="login-password">رمز عبور</label>
+                        <input class="auth__input" type="password" id="login-password" name="password"
+                            placeholder="••••••••" autocomplete="current-password" minlength="8" dir="ltr" required>
+                    </div>
+                    <a href="#" class="auth__forgot">رمز عبورتون رو فراموش کردید؟</a>
+                    <button class="auth__submit" type="submit">
+                        ورود به حساب
+                    </button>
+                </form>
+            </div>
+
+            <!-- پنل ثبت‌نام -->
+            <div class="auth__panel" role="tabpanel" id="panel-register" aria-labelledby="tab-register" hidden>
+                <form class="auth__form" novalidate>
+                    <div class="auth__field">
+                        <label class="auth__label" for="register-name">نام و نام خانوادگی</label>
+                        <input class="auth__input" type="text" id="register-name" name="name"
+                            placeholder="مثلاً سارا احمدی" autocomplete="name" required>
+                    </div>
+                    <div class="auth__field">
+                        <label class="auth__label" for="register-phone">شماره موبایل</label>
+                        <input class="auth__input" type="tel" id="register-phone" name="phone"
+                            placeholder="0912 345 6789" autocomplete="tel" inputmode="tel" dir="ltr" required>
+                    </div>
+                    <div class="auth__field">
+                        <label class="auth__label" for="register-password">رمز عبور</label>
+                        <input class="auth__input" type="password" id="register-password" name="password"
+                            placeholder="حداقل ۸ کاراکتر" autocomplete="new-password" minlength="8" dir="ltr" required>
+                    </div>
+                    <button class="auth__submit" type="submit">
+                        ساخت حساب کاربری
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
